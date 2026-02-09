@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Re-Born: 외모 수치 재설정</title>
+    <style>
+        :root {
+            --primary-color: #6e8efb;
+            --accent-color: #a7a7a7;
+            --bg-color: #f4f7f6;
+            --card-bg: #ffffff;
+        }
+
+        body {
+            font-family: 'Pretendard', sans-serif;
+            background-color: var(--bg-color);
+            margin: 0; padding: 0;
+            display: flex; flex-direction: column; align-items: center;
+        }
+
+        nav {
+            width: 100%; background: #333; padding: 15px 0;
+            position: sticky; top: 0; z-index: 100;
+            display: flex; justify-content: center; gap: 20px;
+        }
+
+        nav button {
+            background: none; border: none; color: white;
+            font-size: 1.1rem; cursor: pointer; padding: 5px 15px; transition: 0.3s;
+        }
+
+        nav button:hover { color: var(--primary-color); }
+
+        .container {
+            max-width: 800px; width: 90%; margin: 40px auto;
+            background: var(--card-bg); padding: 30px; border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .page { display: none; line-height: 1.6; animation: fadeIn 0.5s; }
+        .active { display: block; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        h1, h2 { color: #333; border-bottom: 2px solid var(--primary-color); padding-bottom: 10px; }
+        
+        .quote {
+            background: #eee; padding: 15px; border-left: 5px solid var(--primary-color);
+            font-style: italic; margin: 20px 0;
+        }
+
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        th { background-color: var(--primary-color); color: white; }
+
+        /* 캐릭터 섹션 & 슬라이더 */
+        .char-buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 30px; }
+        .char-btn {
+            padding: 10px 20px; border: 2px solid var(--primary-color);
+            background: white; border-radius: 20px; cursor: pointer; font-weight: bold;
+        }
+        .char-btn:hover { background: var(--primary-color); color: white; }
+
+        .char-display {
+            display: flex; flex-direction: column; align-items: center;
+            gap: 20px; padding: 20px; border-radius: 10px; border: 1px solid #eee;
+        }
+
+        /* 슬라이더 스타일 */
+        .slider-container {
+            position: relative; width: 300px; height: 450px;
+            overflow: hidden; border-radius: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        .slider-wrapper {
+            display: flex; transition: transform 0.5s ease-in-out; width: 100%; height: 100%;
+        }
+        .slider-wrapper img { width: 300px; height: 450px; object-fit: cover; flex-shrink: 0; }
+
+        .slide-btn {
+            position: absolute; top: 50%; transform: translateY(-50%);
+            background: rgba(0,0,0,0.5); color: white; border: none;
+            padding: 10px; cursor: pointer; border-radius: 50%; z-index: 10;
+        }
+        .prev { left: 10px; }
+        .next { right: 10px; }
+
+        .char-desc { width: 100%; margin-top: 20px; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+<nav>
+    <button onclick="showPage('story')">스토리 소개</button>
+    <button onclick="showPage('school')">학교 일정</button>
+    <button onclick="showPage('characters')">캐릭터 소개</button>
+</nav>
+
+<div class="container">
+    
+    <div id="story" class="page active">
+        <h1>Re-Born: 외모 수치 재설정</h1>
+        <p>어느 날 갑자기 찾아온 인생 역전의 기회. 당신의 외모를 1부터 10까지 바꿀 수 있다면?</p>
+
+        <h3>시놉시스</h3>
+        <p>학교에서 '투명인간' 혹은 '벌레' 취급을 받는 당신. 유일한 안식처인 커뮤니티에 하소연 글을 올리자 의문의 댓글이 달립니다.</p>
+        
+        <div class="quote">
+            "ㅋㅋㅋ 언제까지 그렇게 살래. 너네 외모수치를 1부터 10까지 중에 재설정할 수 있으면 할래? 이 링크로 들어가면 바꿔줌 ㅋㅋㅋ"<br>
+            <strong>[hxxp://Re-Born.com/face_value]</strong>
+        </div>
+
+        <h3>주요 시스템: 외모 수치</h3>
+        <ul>
+            <li><strong>1~3:</strong> 기존과 비슷하거나 더 나빠짐.</li>
+            <li><strong>4~6:</strong> 평범하고 깔끔한 훈남.</li>
+            <li><strong>7~8:</strong> 길거리 캐스팅 대상, 연예인 지망생 급.</li>
+            <li><strong>9:</strong> 전문 모델 급, 압도적인 아우라.</li>
+            <li><strong>10:</strong> 비현실적인, 인간의 범주를 벗어난 미모.</li>
+        </ul>
+        <p><em>※ 주의: 외모가 바뀌어도 주변인들은 당신의 과거를 기억합니다. 그들이 보일 인지부조화를 즐기거나 극복해 보세요.</em></p>
+    </div>
+
+    <div id="school" class="page">
+        <h1>크랙 고등학교 일정</h1>
+        <p><strong>주요 시설:</strong> 정문, 후문, 운동장, 강당, 식당, 본관, 매점, 뒷편 창고, 뒷산(벚꽃 명소)</p>
+        
+        <table>
+            <tr><th>월</th><th>일정</th></tr>
+            <tr><td>4월</td><td>중간고사(넷째주)</td></tr>
+            <tr><td>5월</td><td>체육대회(둘째주 월~화), 가정의달 행사(셋째주 수)</td></tr>
+            <tr><td>6월</td><td>기말고사(넷째주)</td></tr>
+            <tr><td>7~8월</td><td>여름방학(7월 첫째주 금 ~ 8월 둘째주 금)</td></tr>
+            <tr><td>9월</td><td>중간고사(넷째주)</td></tr>
+            <tr><td>10월</td><td>축제(둘째주 목~금)</td></tr>
+            <tr><td>12월</td><td>기말고사(첫째주), 겨울방학 시작</td></tr>
+        </table>
+    </div>
+
+    <div id="characters" class="page">
+        <h1>캐릭터 소개</h1>
+        <div class="char-buttons">
+            <button class="char-btn" onclick="displayChar('arin')">서아린</button>
+            <button class="char-btn" onclick="displayChar('seoa')">윤서아</button>
+            <button class="char-btn" onclick="displayChar('yunseo')">하윤서</button>
+            <button class="char-btn" onclick="displayChar('hayun')">임하윤</button>
+        </div>
+
+        <div id="char-content" class="char-display hidden">
+            <div class="slider-container">
+                <button class="slide-btn prev" onclick="moveSlide(-1)">&#10094;</button>
+                <div id="slider-wrapper" class="slider-wrapper">
+                    </div>
+                <button class="slide-btn next" onclick="moveSlide(1)">&#10095;</button>
+            </div>
+            
+            <div id="char-info" class="char-desc">
+                <h2 id="char-name"></h2>
+                <p><strong>소속:</strong> <span id="char-class"></span> (<span id="char-mbti"></span>)</p>
+                <p><strong>외모:</strong> <span id="char-look"></span></p>
+                <p id="char-detail"></p>
+                <blockquote id="char-speech" style="color: #6e8efb; font-weight: bold; font-size: 1.1rem;"></blockquote>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function showPage(pageId) {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.getElementById(pageId).classList.add('active');
+    }
+
+    const charData = {
+        arin: {
+            name: "서아린", class: "2학년 1반", look: "흑발 생머리, 붉은 눈", mbti: "INTJ",
+            detail: "차갑게 괴롭히던 전교 1등. 이성적이고 논리적이며, 단순히 '비효율적'이라는 이유로 당신을 괴롭혀 왔습니다.",
+            speech: '"변했다고 해서 네 과거의 데이터가 사라지는 건 아니야."',
+            imgs: ["https://i.ifh.cc/kSMBcG.jpg", "https://i.ifh.cc/k4XvRC.jpg", "https://i.ifh.cc/laP2x9.jpg"]
+        },
+        seoa: {
+            name: "윤서아", class: "3학년 1반", look: "은발 웨이브, 금안", mbti: "ISFJ",
+            detail: "겉과 속이 다른 상냥한 선배. 겉으로는 천사 같지만, 속으로는 당신을 깊게 경멸하고 있었습니다.",
+            speech: '"어머, 너 정말 몰라보게 바뀌었구나?"',
+            imgs: ["https://i.ifh.cc/HOhy03.jpg", "https://i.ifh.cc/J4gfDq.jpg", "https://i.ifh.cc/AQZB3v.jpg"]
+        },
+        yunseo: {
+            name: "하윤서", class: "2학년 2반", look: "핑크색 양갈래, 녹안", mbti: "ENTJ",
+            detail: "인기 아이돌 '헤일리'. 학교에서는 당신을 빵셔틀이나 무릎 베개로 부리던 최상위 포식자입니다.",
+            speech: '"야, 샌드백. 얼굴 좀 반반해졌다고 주제 파악 못 하는 거 아니지?"',
+            imgs: ["https://i.ifh.cc/xvzrpw.jpg", "https://i.ifh.cc/k04fNW.jpg", "https://i.ifh.cc/atpqLL.jpg"]
+        },
+        hayun: {
+            name: "임하윤", class: "2학년 2반", look: "백금발 사이드업, 적안", mbti: "ESFP",
+            detail: "엉성하고 귀여운 일진. 돈을 뺏으려 위협하지만 어딘가 허당미가 넘치는 미워할 수 없는 성격입니다.",
+            speech: '"크아아앙!! 주머니에 있는 돈 다 내놓지 않으면 잡아먹겠다앙!!"',
+            imgs: ["https://i.ifh.cc/bATBVL.jpg", "https://i.ifh.cc/CVZzpR.jpg", "https://i.ifh.cc/W1oDv4.jpg"]
+        }
+    };
+
+    let currentSlide = 0;
+
+    function displayChar(id) {
+        const char = charData[id];
+        const content = document.getElementById('char-content');
+        const wrapper = document.getElementById('slider-wrapper');
+        
+        content.classList.remove('hidden');
+        wrapper.innerHTML = ''; // 이전 이미지 초기화
+        currentSlide = 0;
+        wrapper.style.transform = `translateX(0px)`;
+
+        // 이미지 추가
+        char.imgs.forEach(src => {
+            const img = document.createElement('img');
+            img.src = src;
+            wrapper.appendChild(img);
+        });
+
+        document.getElementById('char-name').innerText = char.name;
+        document.getElementById('char-class').innerText = char.class;
+        document.getElementById('char-mbti').innerText = char.mbti;
+        document.getElementById('char-look').innerText = char.look;
+        document.getElementById('char-detail').innerText = char.detail;
+        document.getElementById('char-speech').innerText = char.speech;
+    }
+
+    function moveSlide(direction) {
+        const wrapper = document.getElementById('slider-wrapper');
+        const totalSlides = wrapper.children.length;
+        
+        currentSlide += direction;
+
+        if (currentSlide >= totalSlides) currentSlide = 0;
+        if (currentSlide < 0) currentSlide = totalSlides - 1;
+
+        wrapper.style.transform = `translateX(-${currentSlide * 300}px)`;
+    }
+</script>
+
+</body>
+</html>
